@@ -12,3 +12,5 @@
 *.jpeg
 *.webp
 !.gitkeep
+!characters/references/*.png
+__pycache__/
