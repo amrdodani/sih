@@ -1,0 +1,14 @@
+# Generated media is large and lives in the Pixara library (asset keys are logged in
+# production_report/asset_manifest.md). Keep binaries out of git; GitHub rejects files over 100 MB.
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.png
+*.jpg
+*.jpeg
+*.webp
+!.gitkeep
