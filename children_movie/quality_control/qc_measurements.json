@@ -1,0 +1,77 @@
+{
+ "master": {
+  "file": "Pip_and_the_Vanishing_Puddle.mp4",
+  "probe": {
+   "programs": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "24/1",
+     "nb_frames": "7200"
+    },
+    {
+     "codec_name": "aac",
+     "profile": "LC",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "nb_frames": "14064"
+    }
+   ],
+   "format": {
+    "duration": "300.000000",
+    "size": "89005370",
+    "bit_rate": "2373476"
+   }
+  },
+  "black_segments": [],
+  "silences_over_1_5s_below_-45dB": [],
+  "integrated_lufs": -16.0,
+  "lra_lu": 7.5,
+  "true_peak_dbfs": -1.3
+ },
+ "captioned": {
+  "file": "Pip_and_the_Vanishing_Puddle_captioned.mp4",
+  "probe": {
+   "programs": [],
+   "streams": [
+    {
+     "codec_name": "h264",
+     "profile": "High",
+     "codec_type": "video",
+     "width": 1920,
+     "height": 1080,
+     "pix_fmt": "yuv420p",
+     "r_frame_rate": "24/1",
+     "nb_frames": "7200"
+    },
+    {
+     "codec_name": "aac",
+     "profile": "LC",
+     "codec_type": "audio",
+     "sample_rate": "48000",
+     "channels": 2,
+     "r_frame_rate": "0/0",
+     "nb_frames": "14064"
+    }
+   ],
+   "format": {
+    "duration": "300.000000",
+    "size": "75147993",
+    "bit_rate": "2003946"
+   }
+  },
+  "black_segments": [],
+  "silences_over_1_5s_below_-45dB": [],
+  "integrated_lufs": -16.0,
+  "lra_lu": 7.5,
+  "true_peak_dbfs": -1.3
+ },
+ "caption_cues": 57
+}

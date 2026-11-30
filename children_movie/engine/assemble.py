@@ -106,8 +106,10 @@ def qc(path):
 
 def contact_sheet(path, out):
     """One frame from the middle of every block: a 6x5 grid for visual continuity review."""
-    run(["ffmpeg", "-v", "error", "-y", "-ss", "5", "-i", str(path), "-vf",
-         "fps=1/10,scale=320:-1,tile=6x5:padding=4:color=black", "-frames:v", "1", str(out)])
+    sel = "+".join(f"eq(n\\,{240 * i + 120})" for i in range(30))
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(path), "-vf",
+         f"select='{sel}',scale=320:-1,tile=6x5:padding=4:color=black", "-vsync", "vfr",
+         "-frames:v", "1", str(out)])
 
 
 def main():

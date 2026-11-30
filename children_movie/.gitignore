@@ -14,3 +14,5 @@
 !.gitkeep
 !characters/references/*.png
 __pycache__/
+!final_movie/*.mp4
+!quality_control/*.jpg
