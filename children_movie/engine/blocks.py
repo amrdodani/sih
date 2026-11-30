@@ -123,31 +123,28 @@ def B01(tb):
 
 
 @block("B02", sfx=[(0.0, "birds_amb", {"dur": 10}), (0.0, "rain_amb", {"dur": 1.8, "fade": 1.5}),
-                   (0.4, "sparkle", {}), (2.05, "sparkle", {}), (2.95, "shake", {}), (6.3, "boing", {"gain": 0.4}),
+                   (0.4, "sparkle", {}), (1.6, "sparkle", {}), (2.6, "shake", {}), (6.3, "boing", {"gain": 0.4}),
                    (7.0, "boing", {"gain": 0.4}), (7.7, "boing", {"gain": 0.4})])
 def B02(tb):
-    i, u, d = shot(tb, [2.0, 2.9, 5.9])
+    i, u, d = shot(tb, [3.5, 5.9])
     P_ = {"variant": "sun", "puddle": 1.0}
     wash = 1 - seg(tb, 0.0, 1.8)
     screen = [rays(0.22 * (1 - wash))]
     if wash > 0:
         screen.insert(0, lambda cv, t, a=wash: Wd.rain(cv, t, 0.6 * a, alpha=0.4 * a))
-    title_a = smooth(seg(tb, 2.0, 2.6)) * (1 - smooth(seg(tb, 5.4, 6.0)))
-    if title_a > 0:
-        screen.append(lambda cv, t, a=title_a: Wd.title_card(cv, a, t))
     grade = {"tint": "#5B6E85", "tint_a": 0.6 * wash}
     pip = dict(x=960, y=872 + hop(tb, 0.62, 26), s=145, smile=1, arms=(150, 150), look=(0.4, -0.2))
     wet = 1 - seg(tb, 3.0, 5.5)
     len_ = dict(x=1300, y=885, s=150, wet=wet, fog=0.75 * (1 - seg(tb, 4.0, 5.6)), look=(-1, 0))
-    if 2.95 < tb < 3.45:
+    if 2.6 < tb < 3.1:
         len_.update(lean=12 * math.sin(tb * 60), sq=0.95)
     if i == 0:
-        return Scene("garden", P_, push(Cam(960, 620, 1.05), Cam(960, 640, 1.12), u / d),
-                     [P(**pip), L(**len_)], screen=screen, grade=grade)
+        title_a = smooth(seg(tb, 0.8, 1.3)) * (1 - smooth(seg(tb, 3.0, 3.5)))
+        screen.append(lambda cv, t, a=title_a: Wd.title_card(cv, a, t))
+        fx = [lambda cv, t: Wd.sparkles(cv, 960, 860, t, 12, 300, 22)]
+        return Scene("garden", P_, push(Cam(960, 640, 1.05), Cam(960, 660, 1.14), u / d),
+                     [P(**pip), L(**len_)], fx_front=fx, screen=screen, grade=grade)
     if i == 1:
-        fx = [lambda cv, t: Wd.sparkles(cv, 960, 860, t, 12, 260, 22)]
-        return Scene("garden", P_, F(960, 872, 145, 0.42), [P(**pip)], fx_front=fx, screen=screen, grade=grade)
-    if i == 2:
         len_.update(arms=("glasses", "relaxed") if tb > 3.9 else ("out", "out"), lid=0.35, smile=0.5)
         return Scene("garden", P_, F(1300, 885, 150, 0.55, dx=-20), [L(**len_)], screen=screen, grade=grade)
     pip.update(happy=1)
@@ -292,8 +289,9 @@ def B07(tb):
         return Scene("garden", P_, F(960, 740, 140, 0.55), [P(**pip)], fx_front=w, screen=[rays(0.25)])
     if i == 1:
         y = lerp(700, 260, ease_in_out(u / d))
-        pip = dict(x=1000, y=y, s=140, vapor=1, smile=0.9, shadow=0, arms=(140, 140))
-        w = [lambda cv, t, y=y: Wd.wisps(cv, 1000, y + 40, t, 12, 120, 300, 0.55)]
+        pip = dict(x=1000, y=y, s=200, vapor=0.85, smile=0.9, shadow=0, arms=(140, 140), glow=0.7)
+        w = [lambda cv, t, y=y: Wd.wisps(cv, 1000, y + 40, t, 12, 120, 300, 0.55),
+             lambda cv, t, y=y: Wd.sparkles(cv, 1000, y - 120, t, 12, 160, 20)]
         return Scene("garden", P_, Cam(1000, 520, 1.1), [P(**pip)], fx_front=w, screen=[rays(0.35)])
     if i == 2:
         len_ = dict(x=1180, y=885, s=150, flip=(int(tb * 2.5) % 2 == 1), look=(math.sin(tb * 4), -0.4),
@@ -365,8 +363,10 @@ def B09(tb):
     len_.update(fly=1, y=cy + 140, x=1050 + 40 * math.sin(tb * 2), shadow=0, arms=("out", "out"),
                 look=(0, -1), lean=6 * math.sin(tb * 7))
     pip = dict(x=1000, y=cy - 220, s=120, vapor=1, shadow=0, smile=1, arms=(150, 150))
-    return Scene("garden", P_, Cam(1000, cy, 1.0), [P(**pip), L(**len_)],
-                 fx_front=[lambda cv, t, cy=cy: Wd.sparkles(cv, 1000, cy - 280, t, 10, 120, 18)],
+    pip.update(y=cy - 130, s=130)
+    len_.update(y=cy + 110)
+    return Scene("garden", P_, Cam(1010, cy, 1.55), [P(**pip), L(**len_)],
+                 fx_front=[lambda cv, t, cy=cy: Wd.sparkles(cv, 1000, cy - 190, t, 10, 110, 18)],
                  screen=[rays(0.25)])
 
 
@@ -589,7 +589,7 @@ def B17(tb):
             Wd.mini_drop(cv, x, y + math.sin(t + k) * 8, 46 + (k % 4) * 9, t, face=True, happy=(k % 3 == 0))
     grow = ease_in_out(seg(tb, 5.2, 9.5))
     pip = dict(x=700, y=660, s=lerp(105, 160, grow), shadow=0, smile=0.7, glow=0.6 * grow, look=(0.2, 0))
-    return Scene("cloud", P_, push(Cam(960, 560, 1.0), Cam(940, 570, 1.08), u / d), [P(**pip)],
+    return Scene("cloud", P_, push(Cam(860, 590, 1.25), Cam(820, 600, 1.4), u / d), [P(**pip)],
                  fx_back=[field], fx_front=[lambda cv, t: Wd.sparkles(cv, 700, 560, t, 8, 120, 16, a=grow)])
 
 
@@ -653,9 +653,9 @@ def B20(tb):
         len_.update(lid_tilt=0.8, smile=-0.2)
         return Scene("cloud", P_, F(1130, 760, 150, 0.62), [L(**len_)])
     pip.update(arms=(30, 95), look=(1, 0.2))
-    len_.update(arms=((70, 5), "relaxed"), smile=0.1)
+    len_.update(x=1045, arms=((72, 4), "relaxed"), smile=0.1)
     if i == 2:
-        return Scene("cloud", P_, Cam(1010, 650, 3.0), [P(**pip), L(**len_)])
+        return Scene("cloud", P_, Cam(985, 690, 3.0), [P(**pip), L(**len_)])
     return Scene("cloud", P_, push(Cam(1000, 640, 1.5), Cam(1000, 640, 1.6), u / d), [P(**pip), L(**len_)])
 
 
@@ -698,7 +698,8 @@ def B22(tb):
                    brow_raise=0.6)
         return Scene("rainfall", {"near": 0.3}, Cam(960, 520, 1.6), [P(**pip)], screen=scr)
     k = ease_in(u / d)
-    pip = dict(x=960, y=480, s=150, shadow=0, happy=1, smile=1, arms=(150, 150), lean=4 * math.sin(tb * 8))
+    pip = dict(x=960, y=560, s=170, shadow=0, happy=1, smile=1, arms=(150, 150), lean=4 * math.sin(tb * 8),
+               p=0.0, nodof=True)
     return Scene("rainfall", {"near": 0.3 + 0.7 * k}, Cam(960, 560 + 200 * k, 1.0 + 1.8 * k), [P(**pip)],
                  screen=scr + [lambda cv, t: Wd.speed_lines(cv, t, 0.3 * k, seed=4)])
 
@@ -824,12 +825,12 @@ def B26(tb):
         len_ = dict(x=1110, y=885, s=150, smile=0.9, look=(-0.4, -0.3), arms=arms)
         return Scene("garden", P_, F(1110, 885, 150, 0.58), [L(**len_)], screen=[rays(0.2)])
     if i == 2:
-        ang = (tb - 2.6) * 2.0
-        px, py = 960 + math.cos(ang) * 170, 870 + math.sin(ang) * 45
-        lx, ly = 960 - math.cos(ang) * 170, 885 - math.sin(ang) * 45
-        pip = dict(x=px, y=py, s=140, smile=1, happy=1 if tb > 4.5 else 0, arms=(140, 140))
-        len_ = dict(x=lx, y=ly, s=150, smile=0.9, arms=("up", "up"), legs_walk=1, look=(1, 0))
-        acts = sorted([P(**pip), L(**len_)], key=lambda a: a[1]["y"])
+        sw = math.sin((tb - 2.6) * 3.2)
+        pip = dict(x=870 + 40 * sw, y=872 + hop(tb, 0.5, 22), s=140, smile=1, happy=1 if tb > 4.5 else 0,
+                   arms=(140, 140), flip=(int(tb * 3) % 2 == 0), lean=10 * sw)
+        len_ = dict(x=1060 + 40 * sw, y=885 + hop(tb + 0.25, 0.5, 22), s=150, smile=0.9, arms=("up", "up"),
+                    flip=(int(tb * 3) % 2 == 1), look=(-1, 0), lean=10 * sw)
+        acts = [P(**pip), L(**len_)]
         return Scene("garden", P_, Cam(960, 780, 1.7), acts, screen=[rays(0.2)])
     pip = dict(x=1010, y=872, s=140, smile=1, happy=1, arms=(None, 70), mouth=0.4 if tb < 7.2 else 0)
     len_ = dict(x=1130, y=885, s=150, smile=1, happy=1, arms=("hug", "relaxed"), mouth=0.5 if tb < 7.2 else 0)

@@ -86,7 +86,8 @@ def draw_scene(cv, sc: Scene, bid: str, tb: float, tg: float, frame: int, voices
             st["blink"] = auto_blink(kind, tg)
         p = st.pop("p", 1.0)
         blur = st.pop("blur", 0.0)
-        with world(cv, sc.cam, p, dof=(p < 1.0), extra_blur=blur):
+        nodof = st.pop("nodof", False)
+        with world(cv, sc.cam, p, dof=(p < 1.0 and not nodof), extra_blur=blur):
             DRAW[kind](cv, st, tg)
     for fn in sc.fx_front:
         with world(cv, sc.cam, 1.0, dof=False):
@@ -97,7 +98,7 @@ def draw_scene(cv, sc: Scene, bid: str, tb: float, tg: float, frame: int, voices
         fn(cv, tg)
     g = sc.grade
     finish(cv, frame, tint=g.get("tint"), tint_a=g.get("tint_a", 0.0), vignette=g.get("vignette", 0.32),
-           grain=g.get("grain", True))
+           grain=g.get("grain", False))
     fade = g.get("fade", 0.0)
     if fade > 0:
         cv.drawRect(skia.Rect(0, 0, W, H), skia.Paint(Color=skia.ColorSetARGB(int(255 * clamp(fade)), 0, 0, 0)))
@@ -117,7 +118,7 @@ def render_block(bid: str, scene_fn, out: Path, voices: Voices, frames=None, crf
     idx = int(bid[1:]) - 1
     n = frames or FRAMES_PER_BLOCK
     surf = skia.Surface(W, H)
-    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
            "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-colorspace", "bt709", "-movflags", "+faststart", str(out)]

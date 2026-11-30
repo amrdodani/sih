@@ -215,7 +215,7 @@ def _puddle(cv, P, t, pal, v):
         return
     top, bot = pal["sky"]
     if v == "golden":
-        top, bot = mix(top, "#4FA3E0", 0.6), mix(bot, "#BFE3FF", 0.5)
+        top, bot = mix(top, "#4FA3E0", 0.85), mix(bot, "#BFE3FF", 0.8)
     sh = linear(0, cy - ry, 0, cy + ry, [mix(bot, "#FFFFFF", 0.3), top, mix(top, "#1B3A5C", 0.35)])
     ellipse(cv, cx, cy, rx + 8, ry + 5, paint(mix(pal["ground"], "#000000", 0.35), 0.6))
     ellipse(cv, cx, cy, rx, ry, skia.Paint(AntiAlias=True, Shader=sh))
@@ -702,7 +702,7 @@ def cycle_panel(cv, x, y, t, reveal):
     if a <= 0:
         return
     with layer(cv, alpha=a):
-        circle(cv, x, y, R + 110, paint("#FFFFFF", 0.82))
+        circle(cv, x, y, R + 110, paint("#FFFFFF", 0.97))
         circle(cv, x, y, R + 110, paint("#7FB3D5", 0.9, stroke=6))
         ring = reveal.get("ring", 0.0)
         if ring > 0:
@@ -744,7 +744,8 @@ def end_card(cv, a, t):
     with layer(cv, alpha=a):
         cv.drawRect(skia.Rect(0, 0, W, H), paint("#0B2545", 0.45))
         text_center(cv, "The End", W / 2, H / 2 + 50, 170, "#FFFFFF", outline="#1B4F8A", outline_w=18, shadow=14)
-        mini_drop(cv, W / 2 - 360, H / 2 + 40, 100, t, happy=True)
+        mini_drop(cv, W / 2 - 480, H / 2 + 40, 100, t, happy=True)
+        mini_drop(cv, W / 2 + 480, H / 2 + 40, 100, t + 1, happy=True)
 
 
 LOCATIONS = {"garden": garden, "table": table, "skyclimb": skyclimb, "cloud": cloud_inside,
@@ -835,13 +836,13 @@ def sea_closeup(cv, t, k):
     r = rng_for(17)
     for i in range(16):
         cx_, cy_ = r.uniform(500, 1400), sy + r.uniform(-6, 30)
-        sz = r.uniform(10, 18)
+        sz = r.uniform(18, 30)
         with at(cv, cx_, cy_ + math.sin(t * 2 + i) * 6, rot=r.uniform(0, 90)):
             rrect(cv, -sz / 2, -sz / 2, sz, sz, 3, paint("#FFFFFF", 0.95))
         if i % 3 == 0:
             star4(cv, cx_ + 10, cy_ - 14, 9 * (0.5 + 0.5 * math.sin(t * 5 + i)), "#FFFFFF", 0.9)
     rise = ease_out(k)
-    mini_drop(cv, 960, sy - 20 - rise * 520, 120, t, alpha=1.0 - 0.2 * rise, face=True, happy=True)
+    mini_drop(cv, 960, sy - 20 - rise * 330, 170, t, alpha=1.0, face=True, happy=True)
     for j in range(5):
         ph = (t * 0.8 + j / 5) % 1
         circle(cv, 960 + math.sin(j * 2.1) * 60, sy - ph * 400 * rise, 12 + 20 * ph,

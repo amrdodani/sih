@@ -1,5 +1,7 @@
 # Character Bible and Style Contract
 
+> **v2 update (zero-cost production):** the characters are drawn in code (`engine/characters.py`), so every frame uses the identical design. Voices are local Kokoro v1.0 voices instead of ElevenLabs: **Pip = `af_heart` +2.5 semitones, Lenny = `am_puck` +3 semitones, Nimbus = `am_michael` −2 semitones** (rubberband pitch shift). Reference sheets: `characters/references/*_sheet.png`. The 3D style contract below was the v1 (Pixara) brief; the v2 look is a 2D/2.5D storybook vector style with the same palettes, shapes and identity anchors.
+
 All characters are original. No real person, studio, brand or franchise is referenced in any prompt.
 
 ## Style contract (repeated word for word in every image and video prompt)
