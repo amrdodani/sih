@@ -16,6 +16,11 @@ const sfx = (name: string, at: number, volume = 0.7) => (
   </Sequence>
 );
 
+// Narration (Piper, en_US-lessac-medium). [file, start frame, length in frames]
+const VOICE: [string, number, number][] = [
+  ["n1", 10, 72], ["n2", 104, 118], ["n3", 266, 122], ["n4", 420, 82], ["n5", 512, 78],
+];
+
 const Inflation: React.FC = () => (
   <AbsoluteFill style={{ background: theme.colors.bg }}>
     <BgMesh />
@@ -27,7 +32,7 @@ const Inflation: React.FC = () => (
     <Grade />
     <Grain />
     <Vignette />
-    <Sequence from={0} durationInFrames={T.end}><Audio src={staticFile("sfx/pad.wav")} volume={0.22} /></Sequence>
+    <Sequence from={0} durationInFrames={T.end}><Audio src={staticFile("sfx/pad.wav")} volume={0.12} /></Sequence>
     {sfx("thump", 0, 0.8)}
     {sfx("whoosh", 6, 0.5)}
     {[T.s2, T.s3, T.s4, T.s5].map((s) => sfx("whoosh", s - 3, 0.55))}
@@ -36,6 +41,11 @@ const Inflation: React.FC = () => (
     {sfx("pop", T.s3 + 134, 0.6)}
     {sfx("pop", T.s4 + 66, 0.6)}
     {sfx("thump", T.s5 + 8, 0.7)}
+    {VOICE.map(([n, from, len]) => (
+      <Sequence key={n} from={from} durationInFrames={len}>
+        <Audio src={staticFile(`voice/${n}.wav`)} volume={1} />
+      </Sequence>
+    ))}
   </AbsoluteFill>
 );
 
